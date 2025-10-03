@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build simple",
+            "type": "shell",
+            "command": "clang",
+            "args": [
+                "${file}",
+                "-framework", "OpenGL",
+                "-framework", "GLUT",
+                "-o", "${fileDirname}/${fileBasenameNoExtension}",
+                "-Wno-deprecated-declarations"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        }
+    ],
+}
