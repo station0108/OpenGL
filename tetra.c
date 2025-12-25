@@ -101,7 +101,7 @@ void myReshape(int w, int h)
 
 int main(int argc, char **argv)
 {
-    n = 8; // 默认递归的次数
+    n = 5; // 默认递归的次数（建议范围：3-6，数值越大细节越多但性能越慢）
     glutInit(&argc, argv);
 
     // 关键：启用 GLUT_DEPTH 深度缓冲
@@ -119,5 +119,5 @@ int main(int argc, char **argv)
 
     glutMainLoop();
 
-    return 0; 
+    return 0;
 }

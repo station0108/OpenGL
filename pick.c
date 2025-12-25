@@ -37,7 +37,8 @@ void drawObjects(GLenum mode)
 void display() // 正常绘制模式下，显示回调
 {
    glClear(GL_COLOR_BUFFER_BIT);
-   drawObjects(GL_RENDER); // GL_RENDER 参数下，正常绘制
+   // 注释掉矩形显示，但保留选择功能
+   // drawObjects(GL_RENDER); // GL_RENDER 参数下，正常绘制
    glFlush();
 }
 

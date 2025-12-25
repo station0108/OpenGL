@@ -9,11 +9,11 @@
 
 /* --- 新增全局变量 --- */
 static GLfloat rotationAngle = 0.0f; // 旋转角度
-static GLint spinSpeed = 1;          // 旋转速度 (度/帧)
+static GLint spinSpeed = 3;          // 旋转速度 (度/帧)（原来为1，现在更快）
 
 /* Create checkerboard texture   */
-#define checkImageWidth 64  // 纹理分辨率
-#define checkImageHeight 64 // 纹理分辨率
+#define checkImageWidth 128  // 纹理分辨率（原来为64，现在更精细）
+#define checkImageHeight 128 // 纹理分辨率（原来为64，现在更精细）
 static GLubyte checkImage[checkImageHeight][checkImageWidth][4];
 
 #ifdef GL_VERSION_1_1
@@ -53,8 +53,8 @@ void init(void)
 
    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); // 改为线性过滤（原来为GL_NEAREST，更平滑）
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); // 改为线性过滤（原来为GL_NEAREST，更平滑）
 #ifdef GL_VERSION_1_1
    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, checkImageWidth, checkImageHeight,
                 0, GL_RGBA, GL_UNSIGNED_BYTE, checkImage);
@@ -79,25 +79,25 @@ void display(void)
    glBindTexture(GL_TEXTURE_2D, texName);
 #endif
 
-   // 绘制第一个四边形
+   // 绘制第一个四边形（纹理坐标改为2.0，让棋盘格重复2次，更密集）
    glBegin(GL_QUADS);
    glTexCoord2f(0.0, 0.0);
    glVertex3f(-2.0, -1.0, 0.0);
-   glTexCoord2f(0.0, 1.0);
+   glTexCoord2f(0.0, 2.0); // 改为2.0（原来为1.0）
    glVertex3f(-2.0, 1.0, 0.0);
-   glTexCoord2f(1.0, 1.0);
+   glTexCoord2f(2.0, 2.0); // 改为2.0（原来为1.0）
    glVertex3f(0.0, 1.0, 0.0);
-   glTexCoord2f(1.0, 0.0);
+   glTexCoord2f(2.0, 0.0); // 改为2.0（原来为1.0）
    glVertex3f(0.0, -1.0, 0.0);
 
-   // 绘制第二个四边形
+   // 绘制第二个四边形（纹理坐标改为2.0，让棋盘格重复2次，更密集）
    glTexCoord2f(0.0, 0.0);
    glVertex3f(1.0, -1.0, 0.0);
-   glTexCoord2f(0.0, 1.0);
+   glTexCoord2f(0.0, 2.0); // 改为2.0（原来为1.0）
    glVertex3f(1.0, 1.0, 0.0);
-   glTexCoord2f(1.0, 1.0);
+   glTexCoord2f(2.0, 2.0); // 改为2.0（原来为1.0）
    glVertex3f(2.41421, 1.0, -1.41421);
-   glTexCoord2f(1.0, 0.0);
+   glTexCoord2f(2.0, 0.0); // 改为2.0（原来为1.0）
    glVertex3f(2.41421, -1.0, -1.41421);
    glEnd();
 
@@ -127,7 +127,7 @@ void reshape(int w, int h)
    glViewport(0, 0, (GLsizei)w, (GLsizei)h);
    glMatrixMode(GL_PROJECTION);
    glLoadIdentity();
-   gluPerspective(60.0, (GLfloat)w / (GLfloat)h, 1.0, 30.0);
+   gluPerspective(75.0, (GLfloat)w / (GLfloat)h, 1.0, 30.0); // 视野角度改为75度（原来为60度，视野更广）
    glMatrixMode(GL_MODELVIEW);
    glLoadIdentity();
    glTranslatef(0.0, 0.0, -3.6);

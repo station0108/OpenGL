@@ -19,8 +19,8 @@ void display(void)
 
    glRotatef(spin, 0.0, 0.0, 1.0); // void glRotatef(GLfloat angle, GLfloat x, GLfloat y, GLfloat z)
 
-   glColor3f(1.0, 0.0, 1.0); // 修改颜色
-   glRectf(-25.0, -25.0, 25.0, 25.0);
+   glColor3f(0.0, 1.0, 1.0);          // 青色（原来为洋红色）
+   glRectf(-35.0, -35.0, 35.0, 35.0); // 更大的矩形（原来为 25x25）
 
    glPopMatrix(); // 矩阵处理流程
 
@@ -29,7 +29,7 @@ void display(void)
 
 void spinDisplay(void) // 空闲回调函数
 {
-   spin = spin + 0.05;
+   spin = spin + 0.15; // 更快的旋转速度（原来为 0.05）
    if (spin > 360.0)
       spin = spin - 360.0;
    glutPostRedisplay();
@@ -37,7 +37,7 @@ void spinDisplay(void) // 空闲回调函数
 
 void init(void)
 {
-   glClearColor(0.0, 0.0, 0.0, 0.0); // 黑色背景色
+   glClearColor(0.1, 0.1, 0.3, 0.0); // 深蓝色背景（原来为黑色）
    glShadeModel(GL_FLAT);
 }
 
@@ -91,7 +91,7 @@ int main(int argc, char **argv)
 {
    glutInit(&argc, argv);
    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
-   glutInitWindowSize(250, 250);
+   glutInitWindowSize(400, 400); // 更大的窗口（原来为 250x250）
    glutInitWindowPosition(100, 100);
    glutCreateWindow(argv[0]);
 

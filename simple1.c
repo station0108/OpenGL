@@ -10,23 +10,23 @@ void mydisplay()
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT); // 执行清理
 
-	// 使用 GL_QUADS 绘制一个四边形 
+	// 使用 GL_QUADS 绘制一个四边形
 	glBegin(GL_QUADS);
 
-	// 1. 左下角: 过渡色 (偏青的蓝色)
-	glColor3f(0.0, 0.5, 1.0);
+	// 1. 左下角: 红色
+	glColor3f(1.0, 0.0, 0.0);
 	glVertex3f(-0.5, -0.5, 0.0);
 
-	// 2. 左上角: 亮青色 (截图左上角颜色)
-	glColor3f(0.0, 1.0, 1.0);
+	// 2. 左上角: 黄色
+	glColor3f(1.0, 1.0, 0.0);
 	glVertex3f(-0.5, 0.5, 0.0);
 
-	// 3. 右上角: 过渡色 (偏洋红的蓝色/紫色)
-	glColor3f(0.5, 0.0, 1.0);
+	// 3. 右上角: 绿色
+	glColor3f(0.0, 1.0, 0.0);
 	glVertex3f(0.5, 0.5, 0.0);
 
-	// 4. 右下角: 洋红色 (截图右下角颜色)
-	glColor3f(1.0, 0.0, 1.0);
+	// 4. 右下角: 蓝色
+	glColor3f(0.0, 0.0, 1.0);
 	glVertex3f(0.5, -0.5, 0.0);
 
 	glEnd();
@@ -49,7 +49,7 @@ void init()
 	glColor3f(1.0, 1.0, 1.0);		  // 默认颜色
 }
 
-int main2(int argc, char **argv)
+int main(int argc, char **argv)
 {
 	glutInit(&argc, argv);
 	glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);

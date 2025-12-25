@@ -20,7 +20,7 @@
 /* globals */
 
 GLsizei wh = 500, ww = 500; /* initial window size */
-GLfloat size = 16.0;		/* half side length of square */
+GLfloat size = 30.0;		/* half side length of square（原来为 16.0，现在更大） */
 
 /* 绘图函数
    注意：这个函数设计为响应鼠标事件，它需要 x,y 坐标
@@ -32,8 +32,8 @@ void drawSquare(int x, int y)
 
 	y = wh - y; // 坐标转换：屏幕坐标(左上角为0,0) -> OpenGL坐标(左下角为0,0)
 
-	// 随机产生颜色
-	glColor3ub((char)rand() % 256, (char)rand() % 256, (char)rand() % 256);
+	// 随机产生更鲜艳的颜色（限制在较高亮度范围，避免过暗）
+	glColor3ub((char)(128 + rand() % 128), (char)(128 + rand() % 128), (char)(128 + rand() % 128));
 
 	glBegin(GL_POLYGON);
 	glVertex2f(x + size, y + size);
@@ -125,7 +125,7 @@ int main(int argc, char **argv)
 
 	// 显式设置窗口大小，避免默认值在不同系统上不一致
 	glutInitWindowSize(500, 500);
-	glutInitWindowPosition(100, 100);
+	glutInitWindowPosition(200, 200); // 窗口位置调整（原来为 100, 100）
 
 	glutCreateWindow("square");
 
